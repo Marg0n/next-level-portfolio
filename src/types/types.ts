@@ -1,4 +1,4 @@
-//* Define types for repository and user data (fetching)
+//* Define types for repository and user data (fetching for useGitHubData)
 export type GitHubRepo = {
   /** Core identifiers */
   id: number;
@@ -75,7 +75,7 @@ export interface AuthState {
   logout: () => void;
 }
 
-//* Frontend Project Type for github (for useGitHubData)
+//* Frontend Project Type for github (for useProjectData)
 export type Project = {
   _id: string;
 

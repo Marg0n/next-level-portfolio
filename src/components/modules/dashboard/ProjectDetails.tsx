@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useGitHubData } from "@/hooks/useGitHubData";
+import { useProjectData } from "@/hooks/useProjectData";
 
 // NEW: React Icons
 import {
@@ -23,7 +23,7 @@ const ProjectDetails = () => {
   const { repoName } = useParams<{ repoName: string }>();
 
   const token = process.env.NEXT_PUBLIC_GITHUB_TOKEN || "";
-  const { data, loading, error } = useGitHubData(token);
+  const { data, loading, error } = useProjectData();
 
   if (loading)
     return <p className="h-screen flex justify-center items-center text-gray-500">Loading project...</p>;

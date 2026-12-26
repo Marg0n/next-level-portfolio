@@ -9,7 +9,7 @@ import {
 import { LabelDivider } from "@/components/shared/divider/Dividers";
 import EmptyPage from "@/components/shared/empty/EmptyPage";
 import Processing from "@/components/shared/loader/Processing";
-import { useGitHubData } from "@/hooks/useGitHubData";
+import { useProjectData } from "@/hooks/useProjectData";
 import { StaticImageData } from "next/image";
 
 
@@ -25,7 +25,7 @@ export const GitHubProjects = ({
   image?: Record<string, string | StaticImageData | null>;
 }) => {
   
-  const { data, loading, error } = useGitHubData(token);
+  const { data, loading, error } = useProjectData();
  
   if (loading) {
     return (

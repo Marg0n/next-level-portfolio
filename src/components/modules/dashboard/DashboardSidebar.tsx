@@ -14,13 +14,13 @@ import Pic from "@/assets/images/SMD.png";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useGitHubData } from "@/hooks/useGitHubData";
 import { Bounce, toast } from "react-toastify";
 import { GiFinishLine, GiRunningNinja } from "react-icons/gi";
 import { SiJfrogpipelines } from "react-icons/si";
 
 //* Constants
 import { PROJECT_TYPES } from "@/constants/constants";
+import { useProjectData } from "@/hooks/useProjectData";
 
 const DashboardSidebar: React.FC = () => {
   //* states for All projects
@@ -62,10 +62,10 @@ const DashboardSidebar: React.FC = () => {
   };
 
   //* GitHub Projects Lists
-  const { data, loading, error } = useGitHubData(token);
+  const { data, loading, error } = useProjectData();
 
   //! for debugging
-  // console.log(data?.repos?.map((repo) => repo.name));
+  // console.log(data?.map((repo) => repo.name));
 
   //* Base URL for Project Insights
   const BASE_PATH = "/dashboard/process";
@@ -155,16 +155,16 @@ const DashboardSidebar: React.FC = () => {
         </li>
       )}
 
-      {!loading && data?.repos?.length === 0 && (
+      {!loading && data?.length === 0 && (
         <li className="px-[10px] py-[5px] text-gray-400 italic">
           No projects found!!
         </li>
       )}
       {!loading &&
-        data?.repos?.map((repo) => {
+        data?.map((repo) => {
           const active = isProjectActive(repo.name);
           return (
-            <li key={repo.id}>
+            <li key={repo._id}>
               <Link
                 href={`/dashboard/projects/${repo.name}`}
                 className={`
