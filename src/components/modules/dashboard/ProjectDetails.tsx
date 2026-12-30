@@ -3,7 +3,7 @@
 import { useParams } from "next/navigation";
 import { useProjectData } from "@/hooks/useProjectData";
 
-// NEW: React Icons
+//* NEW: React Icons
 import {
   FaStar,
   FaCodeBranch,
@@ -44,7 +44,7 @@ const ProjectDetails = () => {
   }
 
   return (
-    // UPDATED: Centered card layout
+    //? UPDATED: Centered card layout
     <div className="min-w-3xl mx-auto p-6 h-screen flex justify-center items-center">
       <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm p-6">
 
