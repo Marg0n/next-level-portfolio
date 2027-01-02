@@ -9,9 +9,12 @@ if (!JWT_SECRET) {
 export function signToken(payload: object) {
   return jwt.sign(payload, JWT_SECRET, {
     expiresIn: "1d",
+    algorithm: "HS256", //? explicit algorithm
   });
 }
 
 export function verifyToken(token: string) {
-  return jwt.verify(token, JWT_SECRET);
+  return jwt.verify(token, JWT_SECRET, {
+    algorithms: ["HS256"],
+  });
 }
