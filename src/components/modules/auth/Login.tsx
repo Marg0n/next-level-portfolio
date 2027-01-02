@@ -55,7 +55,9 @@ const Login = () => {
       //   router.push('/dashboard'); //* Redirect after login
       // },1000)
 
-      router.push("/dashboard");
+      //? replace() prevents the login page from remaining in browser history, and refresh() requests updated server-rendered content.
+      router.replace("/dashboard");
+      router.refresh();
     } catch (error: any) {
       setServerError(error.message);
     }

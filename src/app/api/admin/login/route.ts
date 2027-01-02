@@ -13,7 +13,7 @@ export async function POST(req: Request) {
     ) {
       return NextResponse.json(
         { error: "Invalid credentials" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -24,14 +24,21 @@ export async function POST(req: Request) {
       secure: process.env.NODE_ENV === "production",
       sameSite: "strict",
       path: "/",
+      maxAge: 60 * 60 * 24,
     });
 
-    return NextResponse.json({ message: "Login successful" });
-
+    return NextResponse.json({
+      success: true,
+      message: "Login successful",
+    });
   } catch (err: any) {
     return NextResponse.json(
-      { error: err.message },
-      { status: 500 }
+      {
+        success: false,
+        error: err.message,
+        message: "Login failed",
+      },
+      { status: 500 },
     );
   }
 }
